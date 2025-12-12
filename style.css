@@ -1,0 +1,205 @@
+/* GLASSMORPHISM */
+.glass{
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+}
+/* Modo escuro: glass adaptado */
+@media (prefers-color-scheme: dark) {
+    .glass {
+        background: rgba(30, 30, 30, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+}
+
+
+:root{
+    --bg:#f5f5f5;
+    --text:#1f1f1f;
+    --card-bg:#ffffff;
+    --primary:#3f8efc;
+    --primary-dark:#1f6add;
+    --shadow:rgba(0,0,0,0.15);
+
+}
+
+@media (prefers-color-scheme: dark) {
+    :root{
+        --bg:#121212;
+        --text:#eaeaea;
+        --card-bg:#1f1f1f;
+        --primary:#4aa3ff;
+        --primary-dark:#1d7cd8;
+        --shadow:rgba(255;255;255;0.08);
+
+    }
+    }
+
+/* ÍCONES ANIMADOS */
+.icon-anim{
+  animation: floatlcon 2s ease-in-out infinite;
+  display: inline-block;
+} 
+
+/* Animação flutuante */
+  @keyframes floatlcon{
+    0%{transform: translateY(0);}
+    50%{transform: translateY(-4px);}
+    100%{transform: translateY(0);}
+  }
+    
+/* Efeito brilho */
+ .icon-anim:hover{
+    color: var(--primary);
+    text-shadow: 0 0 12px var(--primary);
+    transform: scale(1.15);
+    transition: 0.3s;
+ }
+
+ /* Animação do resultado */
+ .resultado{
+    animation: fadeln 0.6s ease;
+ }
+
+ /* Ícones dentro do botão */
+ button.material-icons{
+    margin-right: 6px;
+ }
+
+ /* ÍCONES ESPECÍFICOS */
+ .icon-title{
+    font-size: 35px;
+    margin-right: 6px;
+    vertical-align: middle;
+    color: var(--primary);
+ }
+
+
+body{
+    font-family:"Poppins", Arial, sans-serif;
+    background:var(--bg);
+    margin: 0;
+    padding: 20px;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+
+}
+
+.container{
+    width: 100%;
+    max-width: 440px;
+    animation: fadeln 0.7s ease;
+   
+}
+
+h1{
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+
+.card{
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.card:hover{
+    transform: translateY(-3px);
+}
+
+label{
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+input{
+     width: 100%;
+    padding: 12px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--primary);
+    outline: none;
+    margin-bottom: 15px;
+    font-size: 16px;
+    background: transparent;
+    color: var(--text);
+}
+
+button{
+     width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease;
+}
+
+button:hover{
+    background: var(--primary-dark);
+}
+
+button:active{
+    transform: scale(0.98);
+}
+
+#resultado{
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.erro{
+    color:#ff4747;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Animação suave */
+@keyframes fadeln{
+    from{opacity: 0;transform: translateY(15px);}
+    to{opacity: 1;transform: translateY(0);}
+}
+
+/* Responsividade */
+@media (max-width:480px){
+    .container{
+        max-width: 100%;
+    }
+
+    h1{
+        font-size: 22px;
+    }
+
+    .card{
+        padding: 20px;
+    }
+}
+
+.icon-title{
+    font-size: 32px;
+    vertical-align: middle;
+    margin-right: 6px;
+    color: var(--primary);
+}
+
+.ic{
+    vertical-align: middle;
+    margin-right: 6px;
+    font-size: 20px;
+}
+
+button.material-icons{
+    vertical-align: middle;
+    margin-right: 6px;
+    font-size: 22px;
+}
